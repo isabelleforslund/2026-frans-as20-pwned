@@ -1,28 +1,34 @@
 #!/bin/bash
-echo "==========================================" 
-echo " SYSTEMINFO" 
 echo "=========================================="
- 
-echo "Aktuell användare:"
-echo $USER
+echo "          SYSTEM SECURITY CHECK"
+echo "=========================================="
 
-echo "macOS version"
-sw_vers
+echo ""
+echo "1. AKTUELL ANVÄNDARE"
+echo "------------------------------------------"
+whoami
 
-echo "aktiva processer"
-ps aux
+echo ""
+echo "2. ANVÄNDARE MED SHELL"
+echo "------------------------------------------"
+cat /etc/passwd | grep "sh$"
 
-echo "kernel som används:"
-uname -r
+echo ""
+echo "3. SYSTEMINFORMATION"
+echo "------------------------------------------"
+uname -a
 
-echo "Lista inklusive gömda filer:"
-pwd
-ls -la
+echo ""
+echo "4. AKTIVA SSH-PROCESSER"
+echo "------------------------------------------"
+ps aux | grep "[s]sh"
 
-echo "Googles DNS samt nätverksvägen till domänen:"
-dig @8.8.8.8 google.com
-traceroute google.com
+echo ""
+echo "5. BRANDVÄGG"
+echo "------------------------------------------"
+/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate
 
-echo "================================"
-echo "     INSAMLING KLAR!"
-echo "================================"
+echo ""
+echo "=========================================="
+echo "          SECURITY CHECK KLAR!"
+echo "=========================================="
